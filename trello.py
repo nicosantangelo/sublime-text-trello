@@ -107,9 +107,9 @@ class TrelloCommand(sublime_plugin.TextCommand):
 
     # Helpers
     def defer(self, fn):
-        self.async(fn, 0)
+        self.run_async(fn, 0)
         
-    def async(self, fn, delay):
+    def run_async(self, fn, delay):
         progress = ProgressNotifier('Trello: Working')
         sublime.set_timeout_async(lambda: self.call(fn, progress), delay)
         sublime.set_timeout_async(lambda: progress.stop(), 5000)
